@@ -1,11 +1,24 @@
+// Neural Network module - updated to use dual-port image memory
+// Write port exposed so drawing_controller can update pixel data
+
 module neural_network (
     input wire clk,
+    input wire clk_fast,      // 50MHz for image memory write port
     input wire resetn,
     input wire start,
     output wire done,
     output reg [3:0] current_state,
     output reg [3:0] next_state,
-    output wire [3:0] argmax_output
+    output wire [3:0] argmax_output,
+
+    // Image memory write port (from drawing controller)
+    input wire        img_write_en,
+    input wire [15:0] img_write_addr,
+    input wire [31:0] img_write_data,
+
+    // Image memory VGA read port
+    input  wire [15:0] vga_addr,
+    output wire [31:0] vga_data_out
 );
 
     // Memory addresses for weights and inputs
@@ -47,10 +60,19 @@ module neural_network (
     wire relu1_done, relu2_done, relu3_done;
     wire argmax_done;
 
-    // Memory instantiations
-    image_memory input_mem(
-        .address(input_addr),
-        .data_out(input_data)
+    // --- Dual-port image memory (replaces image_memory) ---
+    image_memory_dp input_mem (
+        .clk           (clk_fast),    // fast clock for writes
+        // NN read port
+        .nn_addr       (input_addr),
+        .nn_data_out   (input_data),
+        // Drawing controller write port
+        .draw_write_en (img_write_en),
+        .draw_addr     (img_write_addr),
+        .draw_data_in  (img_write_data),
+        // VGA read port
+        .vga_addr      (vga_addr),
+        .vga_data_out  (vga_data_out)
     );
 
     matrix1 weight_mem1(
@@ -240,6 +262,7 @@ module neural_network (
 
     argmax argmax_op(
         .clk(clk),
+        .resetn(resetn),
         .start(start_argmax),
         .size(16'd10),
         .addr(mm4_read_addr),
@@ -249,123 +272,65 @@ module neural_network (
     );
 
     // State definitions
-    localparam IDLE = 4'd0;
-    localparam LAYER1_MM = 4'd1;
-    localparam LAYER1_RELU = 4'd2;
-    localparam LAYER2_MM = 4'd3;
-    localparam LAYER2_RELU = 4'd4;
-    localparam LAYER3_MM = 4'd5;
-    localparam LAYER3_RELU = 4'd6;
-    localparam LAYER4_MM = 4'd7;
-    localparam ARGMAX = 4'd8;
-    localparam DONE = 4'd9;
+    localparam IDLE       = 4'd0;
+    localparam LAYER1_MM  = 4'd1;
+    localparam LAYER1_RELU= 4'd2;
+    localparam LAYER2_MM  = 4'd3;
+    localparam LAYER2_RELU= 4'd4;
+    localparam LAYER3_MM  = 4'd5;
+    localparam LAYER3_RELU= 4'd6;
+    localparam LAYER4_MM  = 4'd7;
+    localparam ARGMAX     = 4'd8;
+    localparam DONE       = 4'd9;
 
-    // State transitions
     always @(posedge clk or negedge resetn) begin
-        if (!resetn) begin
+        if (!resetn)
             current_state <= IDLE;
-            argmax_output <= 4'b1111110;
-        end else begin
+        else
             current_state <= next_state;
-        end
     end
 
-    // Output assignment
     assign done = (current_state == DONE);
-    
-    // State machine control logic
+
     always @(*) begin
-        start_mm1 = 0;
-        start_relu1 = 0;
-        start_mm2 = 0;
-        start_relu2 = 0;
-        start_mm3 = 0;
-        start_relu3 = 0;
-        start_mm4 = 0;
-        start_argmax = 0;
+        start_mm1   = 0; start_relu1 = 0;
+        start_mm2   = 0; start_relu2 = 0;
+        start_mm3   = 0; start_relu3 = 0;
+        start_mm4   = 0; start_argmax = 0;
+        next_state  = current_state;
 
         case (current_state)
             IDLE: begin
-                if (start) next_state = LAYER1_MM;
-                else next_state = IDLE;
-                start_mm1 = start;
+                if (start) begin next_state = LAYER1_MM; start_mm1 = 1; end
             end
-            
             LAYER1_MM: begin
-                if (mm1_done) begin
-                    next_state = LAYER1_RELU;
-                    start_relu1 = 1;
-                end else begin
-                    next_state = LAYER1_MM;
-                end
+                if (mm1_done) begin next_state = LAYER1_RELU; start_relu1 = 1; end
             end
-            
             LAYER1_RELU: begin
-                if (relu1_done) begin
-                    next_state = LAYER2_MM;
-                    start_mm2 = 1;
-                end else begin
-                    next_state = LAYER1_RELU;
-                end
+                if (relu1_done) begin next_state = LAYER2_MM; start_mm2 = 1; end
             end
-            
             LAYER2_MM: begin
-                if (mm2_done) begin
-                    next_state = LAYER2_RELU;
-                    start_relu2 = 1;
-                end else begin
-                    next_state = LAYER2_MM;
-                end
+                if (mm2_done) begin next_state = LAYER2_RELU; start_relu2 = 1; end
             end
-            
             LAYER2_RELU: begin
-                if (relu2_done) begin
-                    next_state = LAYER3_MM;
-                    start_mm3 = 1;
-                end else begin
-                    next_state = LAYER2_RELU;
-                end
+                if (relu2_done) begin next_state = LAYER3_MM; start_mm3 = 1; end
             end
-            
             LAYER3_MM: begin
-                if (mm3_done) begin
-                    next_state = LAYER3_RELU;
-                    start_relu3 = 1;
-                end else begin
-                    next_state = LAYER3_MM;
-                end
+                if (mm3_done) begin next_state = LAYER3_RELU; start_relu3 = 1; end
             end
-            
             LAYER3_RELU: begin
-                if (relu3_done) begin
-                    next_state = LAYER4_MM;
-                    start_mm4 = 1;
-                end else begin
-                    next_state = LAYER3_RELU;
-                end
+                if (relu3_done) begin next_state = LAYER4_MM; start_mm4 = 1; end
             end
-            
             LAYER4_MM: begin
-                if (mm4_done) begin
-                    next_state = ARGMAX;
-                    start_argmax = 1;
-                end else begin
-                    next_state = LAYER4_MM;
-                end
+                if (mm4_done) begin next_state = ARGMAX; start_argmax = 1; end
             end
-            
             ARGMAX: begin
                 if (argmax_done) next_state = DONE;
-                else next_state = ARGMAX;
             end
-            
             DONE: begin
                 next_state = IDLE;
             end
-            
-            default: begin
-                next_state = IDLE;
-            end
+            default: next_state = IDLE;
         endcase
     end
 

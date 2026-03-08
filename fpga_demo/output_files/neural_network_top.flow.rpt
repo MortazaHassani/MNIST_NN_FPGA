@@ -1,6 +1,6 @@
 Flow report for neural_network_top
-Fri Nov 15 20:54:01 2024
-Quartus Prime Version 18.0.0 Build 614 04/24/2018 SJ Standard Edition
+Sun Mar  8 02:35:46 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
 ---------------------
@@ -21,37 +21,38 @@ Quartus Prime Version 18.0.0 Build 614 04/24/2018 SJ Standard Edition
 ----------------
 ; Legal Notice ;
 ----------------
-Copyright (C) 2018  Intel Corporation. All rights reserved.
-Your use of Intel Corporation's design tools, logic functions 
-and other software and tools, and its AMPP partner logic 
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
 functions, and any output files from any of the foregoing 
 (including device programming or simulation files), and any 
 associated documentation or information are expressly subject 
-to the terms and conditions of the Intel Program License 
-Subscription Agreement, the Intel Quartus Prime License Agreement,
-the Intel FPGA IP License Agreement, or other applicable license
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
 agreement, including, without limitation, that your use is for
 the sole purpose of programming logic devices manufactured by
-Intel and sold by Intel or its authorized distributors.  Please
-refer to the applicable agreement for further details.
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
 
 
 
 +-----------------------------------------------------------------------------------+
 ; Flow Summary                                                                      ;
 +---------------------------------+-------------------------------------------------+
-; Flow Status                     ; Successful - Fri Nov 15 20:53:54 2024           ;
-; Quartus Prime Version           ; 18.0.0 Build 614 04/24/2018 SJ Standard Edition ;
+; Flow Status                     ; Successful - Sun Mar  8 02:35:11 2026           ;
+; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                   ; neural_network_top                              ;
 ; Top-level Entity Name           ; neural_network_top                              ;
 ; Family                          ; Cyclone V                                       ;
 ; Device                          ; 5CSEMA5F31C6                                    ;
 ; Timing Models                   ; Final                                           ;
-; Logic utilization (in ALMs)     ; 7,568 / 32,070 ( 24 % )                         ;
-; Total registers                 ; 1092                                            ;
-; Total pins                      ; 19 / 457 ( 4 % )                                ;
+; Logic utilization (in ALMs)     ; 8,887 / 32,070 ( 28 % )                         ;
+; Total registers                 ; 2160                                            ;
+; Total pins                      ; 61 / 457 ( 13 % )                               ;
 ; Total virtual pins              ; 0                                               ;
-; Total block memory bits         ; 11,392 / 4,065,280 ( < 1 % )                    ;
+; Total block memory bits         ; 36,480 / 4,065,280 ( < 1 % )                    ;
 ; Total DSP Blocks                ; 24 / 87 ( 28 % )                                ;
 ; Total HSSI RX PCSs              ; 0                                               ;
 ; Total HSSI PMA RX Deserializers ; 0                                               ;
@@ -67,7 +68,7 @@ refer to the applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 11/15/2024 20:50:09 ;
+; Start date & time ; 03/08/2026 02:30:09 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; neural_network_top  ;
 +-------------------+---------------------+
@@ -78,7 +79,7 @@ refer to the applicable agreement for further details.
 +-------------------------------------+----------------------------------------+---------------+-------------+------------+
 ; Assignment Name                     ; Value                                  ; Default Value ; Entity Name ; Section Id ;
 +-------------------------------------+----------------------------------------+---------------+-------------+------------+
-; COMPILER_SIGNATURE_ID               ; 84486698163371.173172180804416         ; --            ; --          ; --         ;
+; COMPILER_SIGNATURE_ID               ; 8796759814933.177293700825345          ; --            ; --          ; --         ;
 ; MAX_CORE_JUNCTION_TEMP              ; 85                                     ; --            ; --          ; --         ;
 ; MIN_CORE_JUNCTION_TEMP              ; 0                                      ; --            ; --          ; --         ;
 ; PARTITION_COLOR                     ; -- (Not supported for targeted family) ; --            ; --          ; Top        ;
@@ -93,24 +94,24 @@ refer to the applicable agreement for further details.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:11     ; 1.0                     ; 5007 MB             ; 00:00:16                           ;
-; Fitter               ; 00:03:26     ; 1.2                     ; 8039 MB             ; 00:15:15                           ;
-; Assembler            ; 00:00:05     ; 1.0                     ; 4922 MB             ; 00:00:05                           ;
-; Timing Analyzer      ; 00:00:06     ; 5.4                     ; 5457 MB             ; 00:00:23                           ;
-; Total                ; 00:03:48     ; --                      ; --                  ; 00:15:59                           ;
+; Analysis & Synthesis ; 00:00:27     ; 1.0                     ; 606 MB              ; 00:00:19                           ;
+; Fitter               ; 00:04:26     ; 1.0                     ; 1632 MB             ; 00:04:00                           ;
+; Assembler            ; 00:00:05     ; 1.0                     ; 607 MB              ; 00:00:04                           ;
+; Timing Analyzer      ; 00:00:34     ; 1.0                     ; 956 MB              ; 00:00:29                           ;
+; Total                ; 00:05:32     ; --                      ; --                  ; 00:04:52                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
-+------------------------------------------------------------------------------------+
-; Flow OS Summary                                                                    ;
-+----------------------+------------------+------------+------------+----------------+
-; Module Name          ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
-+----------------------+------------------+------------+------------+----------------+
-; Analysis & Synthesis ; BA3145WS18       ; Windows 10 ; 10.0       ; x86_64         ;
-; Fitter               ; BA3145WS18       ; Windows 10 ; 10.0       ; x86_64         ;
-; Assembler            ; BA3145WS18       ; Windows 10 ; 10.0       ; x86_64         ;
-; Timing Analyzer      ; BA3145WS18       ; Windows 10 ; 10.0       ; x86_64         ;
-+----------------------+------------------+------------+------------+----------------+
++---------------------------------------------------------------------------------+
+; Flow OS Summary                                                                 ;
++----------------------+------------------+---------+------------+----------------+
+; Module Name          ; Machine Hostname ; OS Name ; OS Version ; Processor type ;
++----------------------+------------------+---------+------------+----------------+
+; Analysis & Synthesis ; ubuntu2          ; Ubuntu  ; 24         ; x86_64         ;
+; Fitter               ; ubuntu2          ; Ubuntu  ; 24         ; x86_64         ;
+; Assembler            ; ubuntu2          ; Ubuntu  ; 24         ; x86_64         ;
+; Timing Analyzer      ; ubuntu2          ; Ubuntu  ; 24         ; x86_64         ;
++----------------------+------------------+---------+------------+----------------+
 
 
 ------------

@@ -76,5 +76,12 @@ This project demonstrates a fully functional neural network implemented in Veril
   - ![Drawing Grid](https://github.com/user-attachments/assets/9da3ab0f-c722-4ceb-b870-c960879fdbf6)
   - ![Classification Result](https://github.com/user-attachments/assets/e5169470-aa72-4396-aa2e-7fa947112d5d)
 
+## **Compile & Upload**
+```bash
+/home/$USER/altera_lite/25.1std/quartus/bin/quartus_pgm -m jtag -o "p;output_files/neural_network_top.sof@2"
+```
+
+```bash
+/home/$USER/altera_lite/25.1std/quartus/bin/quartus_sh --flow compile neural_network_top
 ---
 
